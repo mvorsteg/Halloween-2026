@@ -1,0 +1,65 @@
+using System;
+using UnityEngine;
+
+public class PlayerInput : MonoBehaviour
+{
+    //private InputSystem_Actions controls;
+    private PlayerControls controls;
+    private PlayerMovement playerMovement;
+    private CameraController cameraController;
+
+    /// <summary>
+    /// Awake is called when the script instance is being loaded.
+    /// </summary>
+    private void Awake()
+    {
+        controls = new PlayerControls();
+
+        if (!TryGetComponent(out playerMovement))
+        {
+            Debug.LogError(String.Format("{0}: PlayerInput failed to find PlayerMovment instance!", gameObject.name));
+        }
+
+        cameraController = GetComponentInChildren<CameraController>();
+        if (cameraController == null)
+        {
+            Debug.LogError(String.Format("{0}: PlayerInput failed to find CameraController instance!", gameObject.name));
+        }
+
+        InitializeActionMaps();
+    }
+
+    private void OnEnable()
+    {
+        controls.Movement.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls.Movement.Disable();
+    }
+
+    private void InitializeActionMaps()
+    {
+        // movement controls
+        if (playerMovement != null)
+        {
+            controls.Movement.Move.performed += ctx => playerMovement.move = ctx.ReadValue<Vector2>();
+            controls.Movement.Move.canceled += ctx => playerMovement.move = Vector2.zero;
+
+            controls.Movement.Sprint.performed += ctx => playerMovement.Sprint(true);
+            controls.Movement.Sprint.canceled += ctx => playerMovement.Sprint(false);
+
+            controls.Movement.Crouch.performed += ctx => playerMovement.Crouch();
+            //controls.Player.Jump.performed += ctx => playerMovement.Jump();
+        }
+
+        // fps controls
+
+        if (cameraController != null)
+        {
+            controls.Movement.Look.performed += ctx => playerMovement.look = ctx.ReadValue<Vector2>();
+            controls.Movement.Look.canceled += ctx => playerMovement.look = Vector2.zero;
+        }
+    }
+}
