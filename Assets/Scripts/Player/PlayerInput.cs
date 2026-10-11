@@ -32,11 +32,13 @@ public class PlayerInput : MonoBehaviour
     private void OnEnable()
     {
         controls.Movement.Enable();
+        controls.PauseMenu.Enable();
     }
 
     private void OnDisable()
     {
         controls.Movement.Disable();
+        controls.PauseMenu.Disable();
     }
 
     private void InitializeActionMaps()
@@ -55,11 +57,13 @@ public class PlayerInput : MonoBehaviour
         }
 
         // fps controls
-
         if (cameraController != null)
         {
             controls.Movement.Look.performed += ctx => playerMovement.look = ctx.ReadValue<Vector2>();
             controls.Movement.Look.canceled += ctx => playerMovement.look = Vector2.zero;
         }
+
+        // pause menu
+        controls.PauseMenu.Pause.performed += ctx => PauseMenu.TogglePause();
     }
 }
