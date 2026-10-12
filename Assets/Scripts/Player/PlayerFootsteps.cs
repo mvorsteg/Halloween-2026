@@ -89,14 +89,14 @@ public class PlayerFootsteps : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(groundCheck.position, -transform.up, out hit, 1f, groundMask))
             {
-                if (hit.transform.CompareTag("Stone"))
-                    return MaterialType.Stone;
-                if (hit.transform.CompareTag("Wood"))
-                    return MaterialType.Wood;
-                if (hit.transform.CompareTag("Metal"))
-                    return MaterialType.Metal;
-                if (hit.transform.CompareTag("Cloth"))
-                    return MaterialType.Cloth;
+                // if (hit.transform.CompareTag("Stone"))
+                //     return MaterialType.Stone;
+                // if (hit.transform.CompareTag("Wood"))
+                //     return MaterialType.Wood;
+                // if (hit.transform.CompareTag("Metal"))
+                //     return MaterialType.Metal;
+                // if (hit.transform.CompareTag("Cloth"))
+                //     return MaterialType.Cloth;
             }
             return MaterialType.Default;
         }
