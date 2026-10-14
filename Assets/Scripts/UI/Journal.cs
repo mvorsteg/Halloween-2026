@@ -1,3 +1,5 @@
+using NUnit.Framework.Constraints;
+using TMPro;
 using UnityEngine;
 
 public class Journal : MonoBehaviour
@@ -27,7 +29,12 @@ public class Journal : MonoBehaviour
 
     public void AddObjective(string text)
     {
-        
+        GameObject objectiveObj = Instantiate(objectivePrefab, objectivesParent);
+        objectiveObj.transform.SetSiblingIndex(0);
+        if (objectiveObj.TryGetComponent(out TextMeshProUGUI objectiveTMP))
+        {
+            objectiveTMP.text = text;
+        }
     }
 
     public void ClearObjective(string text)

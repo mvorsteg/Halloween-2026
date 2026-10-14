@@ -7,6 +7,9 @@ public class ObjectiveManager : MonoBehaviour
     [SerializeField]
     private ObjectiveHUD objectiveHUD;
 
+    [SerializeField]
+    private Journal journal;
+
     private void Awake()
     {
         if (instance == null)
@@ -24,6 +27,10 @@ public class ObjectiveManager : MonoBehaviour
         if (instance.objectiveHUD != null)
         {
             instance.objectiveHUD.AddNewObjective(objective.description);
+        }
+        if (instance.journal != null)
+        {
+            instance.journal.AddObjective(objective.description);
         }
     }
 }
