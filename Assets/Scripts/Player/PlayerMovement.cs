@@ -39,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
     public float gravity = -9.81f;
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
+    public bool canMove = true;
 
     public float MaxSpeed { get => IsSprinting ?  sprintSpeed : IsCrouching? crouchSpeed : walkSpeed; }
     public bool IsSprinting { get => mode == MovementMode.Sprinting; }
@@ -81,19 +82,22 @@ public class PlayerMovement : MonoBehaviour
         Vector3 inputMovement = transform.right * move.x + transform.forward * move.y;    
         velocity.y += gravity * Time.deltaTime;
 
-        if (isSliding)
+        if (canMove)
         {
-            cc.Move(((slidingDirection * MaxSpeed) + velocity) * Time.deltaTime);
-        }
-        else
-        {
-            cc.Move(((inputMovement * MaxSpeed) + velocity) * Time.deltaTime);
-        }
+            if (isSliding)
+            {
+                cc.Move(((slidingDirection * MaxSpeed) + velocity) * Time.deltaTime);
+            }
+            else
+            {
+                cc.Move(((inputMovement * MaxSpeed) + velocity) * Time.deltaTime);
+            }
 
-        // check if we need to stop sprinting
-        if (IsSprinting && LocalVelocity.z <= 0)
-        {
-            Sprint(false);
+            // check if we need to stop sprinting
+            if (IsSprinting && LocalVelocity.z <= 0)
+            {
+                Sprint(false);
+            }
         }
 
         // do animation
@@ -186,5 +190,20 @@ public class PlayerMovement : MonoBehaviour
     private void OnPlayerDeath()
     {
 
+    }
+
+    public void OnEnterVehicle(Transform playerMountPos)
+    {
+        canMove = false;
+        cc.detectCollisions = false;
+        transform.parent = playerMountPos;
+        transform.localPosition = Vector3.zero;
+        transform.localEulerAngles = Vector3.zero;
+    }
+    public void OnExitVehicle()
+    {
+        canMove = true;
+        cc.detectCollisions = true;
+        transform.parent = null;
     }
 }

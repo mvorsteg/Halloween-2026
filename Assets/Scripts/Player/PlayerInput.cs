@@ -8,6 +8,7 @@ public class PlayerInput : MonoBehaviour
     
     private Player player;
     private PlayerMovement playerMovement;
+    private InteractionHUD interactionHUD;
     private CameraController cameraController;
 
     /// <summary>
@@ -30,6 +31,11 @@ public class PlayerInput : MonoBehaviour
         if (cameraController == null)
         {
             Debug.LogError(String.Format("{0}: PlayerInput failed to find CameraController instance!", gameObject.name));
+        }
+        interactionHUD = GetComponentInChildren<InteractionHUD>();
+        if (interactionHUD == null)
+        {
+            Debug.LogError(String.Format("{0}: PlayerInput failed to find InteractionHUD instance!", gameObject.name));
         }
 
         InitializeActionMaps();
@@ -73,6 +79,7 @@ public class PlayerInput : MonoBehaviour
         if (player != null)
         {
             controls.FPS.Shoot.performed += ctx => player.OnShoot();
+            controls.FPS.Use.performed += ctx => interactionHUD.Go();
         }
 
         // pause menu

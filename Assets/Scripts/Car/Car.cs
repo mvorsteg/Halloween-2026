@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using EasyRoads3Dv3; // Requires EasyRoads3D Pro
 
@@ -6,14 +7,14 @@ public class Car : MonoBehaviour
 {
     public AudioClip[] impactSounds;
     public AudioClip[] horn;
-    private string targetRoadName;
+    private LaneSettings laneSettings;
     private float speed;
     private float rotationSpeed;
     private float reachDistance;
 
-    private Vector3[] centerPoints;
-    private Vector3[] leftPoints;
-    private Vector3[] rightPoints;
+    private List<Vector3> centerPoints;
+    private List<Vector3> leftPoints;
+    private List<Vector3> rightPoints;
 
     // -1.0 (Left edge) | 0.0 (Center) | +1.0 (Right edge)
     private float normalizedLaneOffset = 0f; 
@@ -25,6 +26,10 @@ public class Car : MonoBehaviour
     private Rigidbody rb;
     private AudioSource audioSource;
 
+    private bool isDriving = false;
+    [SerializeField]
+    private Transform playerMountPos;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -33,10 +38,10 @@ public class Car : MonoBehaviour
         // Ensure interpolation is enabled for smooth visual movement at low physics tick rates
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
-        LaneSettings laneSettings = GetComponentInParent<LaneSettings>();
+        laneSettings = GetComponentInParent<LaneSettings>();
         if (laneSettings != null)
         {
-            targetRoadName = laneSettings.targetRoadName;
+            //targetRoadName = laneSettings.targetRoadName;
             speed = laneSettings.speed;
             rotationSpeed = laneSettings.rotationSpeed;
             reachDistance = laneSettings.reachDistance;
@@ -50,26 +55,48 @@ public class Car : MonoBehaviour
     void InitializeRoadPath()
     {
         ERRoadNetwork roadNetwork = new ERRoadNetwork();
-        ERRoad road = roadNetwork.GetRoadByName(targetRoadName);
 
-        if (road == null)
-        {
-            Debug.LogError($"Road '{targetRoadName}' not found!");
-            return;
-        }
+        centerPoints = new List<Vector3>();
+        leftPoints = new List<Vector3>();
+        rightPoints = new List<Vector3>();
 
         // 1. Fetch pre-sampled splines
-        centerPoints = road.GetSplinePointsCenter();
-        leftPoints = road.GetSplinePointsLeftSide();
-        rightPoints = road.GetSplinePointsRightSide();
+        foreach (LaneSettings.RoadAndDirection roadAndDir in laneSettings.targetRoadOrder)
+        {
+            ERRoad road = roadNetwork.GetRoadByGameObject(roadAndDir.road);
+            if (road == null)
+            {
+                Debug.LogError($"Road '{roadAndDir.road}' not found!");
+                return;
+            }
 
-        if (centerPoints == null || centerPoints.Length < 2) return;
+            Vector3[] roadCenterPoints = road.GetSplinePointsCenter();
+            Vector3[] roadLeftPoints = road.GetSplinePointsLeftSide();
+            Vector3[] roadRightPoints = road.GetSplinePointsRightSide();
+            for (int i = 0 ; i < roadCenterPoints.Length; i++)
+            {
+                int idx;
+                if (roadAndDir.reverseDirection)
+                {
+                    idx = roadCenterPoints.Length - 1 - i;
+                }
+                else
+                {
+                    idx = i;
+                }
+                centerPoints.Add(roadCenterPoints[idx]);
+                leftPoints.Add(roadLeftPoints[idx]);
+                rightPoints.Add(roadRightPoints[idx]);
+            }
+        }
+
+        if (centerPoints == null || centerPoints.Count < 2) return;
 
         // 2. Find nearest waypoint to starting position
         currentIndex = GetClosestWaypointIndex(centerPoints);
 
         // 3. Determine travel direction relative to node array
-        int nextIndex = (currentIndex + 1) % centerPoints.Length;
+        int nextIndex = (currentIndex + 1) % centerPoints.Count;
         Vector3 forwardDir = (centerPoints[nextIndex] - centerPoints[currentIndex]).normalized;
 
         bool isFacingForward = Vector3.Dot(transform.forward, forwardDir) >= 0;
@@ -91,12 +118,12 @@ public class Car : MonoBehaviour
         isInitialized = true;
     }
 
-    int GetClosestWaypointIndex(Vector3[] points)
+    int GetClosestWaypointIndex(IList<Vector3> points)
     {
         int closestIndex = 0;
         float minDistance = float.MaxValue;
 
-        for (int i = 0; i < points.Length; i++)
+        for (int i = 0; i < points.Count; i++)
         {
             float dist = Vector3.Distance(transform.position, points[i]);
             if (dist < minDistance)
@@ -110,7 +137,7 @@ public class Car : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!isInitialized || centerPoints == null || centerPoints.Length == 0)
+        if (!isInitialized || centerPoints == null || centerPoints.Count == 0 || !isDriving)
             return;
 
         // Fetch full 3D target position for elevation support
@@ -169,16 +196,23 @@ public class Car : MonoBehaviour
     int GetNextIndex(int index)
     {
         int next = index + stepDirection;
-        if (next >= centerPoints.Length) return 0;
-        if (next < 0) return centerPoints.Length - 1;
+        if (next >= centerPoints.Count) return 0;
+        if (next < 0) return centerPoints.Count - 1;
         return next;
     }
 
     void OnDrawGizmos()
     {
-        if (!isInitialized || centerPoints == null || centerPoints.Length == 0) return;
+        if (!isInitialized || centerPoints == null || centerPoints.Count == 0) return;
 
         Gizmos.color = Color.magenta;
         Gizmos.DrawSphere(GetLaneTargetPoint(currentIndex), 0.5f);
+    }
+
+    public void OnGetInCar()
+    {
+        PlayerMovement pm = FindAnyObjectByType<PlayerMovement>();
+        pm.OnEnterVehicle(playerMountPos);
+        isDriving = true;
     }
 }
