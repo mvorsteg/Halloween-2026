@@ -1461,9 +1461,9 @@ MonoBehaviour:
   look: {x: 0, y: 0}
   weaponAnimationSpeed: 0
   mode: 0
-  walkSpeed: 12
-  sprintSpeed: 16
-  crouchSpeed: 5
+  walkSpeed: 5
+  sprintSpeed: 8
+  crouchSpeed: 2
   jumpHeight: 3
   slopeLimit: 45
   slideFriction: 0.3
