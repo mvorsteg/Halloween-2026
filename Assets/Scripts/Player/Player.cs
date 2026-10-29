@@ -5,6 +5,8 @@ public class Player : MonoBehaviour
     [SerializeField]
     private EquippableItem equippedItem;
 
+    public Transform head, hips;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
