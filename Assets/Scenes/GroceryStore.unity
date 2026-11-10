@@ -2258,6 +2258,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1311486458}
+  nextAisle: {fileID: 1620201519}
+  prevAisle: {fileID: 1500880016}
 --- !u!4 &19553928
 Transform:
   m_ObjectHideFlags: 0
@@ -6014,6 +6016,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1920158762507531025, guid: 35348ac853f10584a9e52b978af197f9, type: 3}
   m_PrefabInstance: {fileID: 44545971}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &45258270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 45258271}
+  - component: {fileID: 45258272}
+  m_Layer: 0
+  m_Name: Waypoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &45258271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45258270}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &45258272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45258270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &45548088
 Mesh:
   m_ObjectHideFlags: 0
@@ -14653,6 +14705,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &110919846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 110919847}
+  - component: {fileID: 110919848}
+  m_Layer: 0
+  m_Name: Waypoint (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &110919847
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110919846}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15.8, y: 0, z: 17.51}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &110919848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110919846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!1001 &110966934
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31194,6 +31296,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 2034292153}
+  nextAisle: {fileID: 2132802207}
+  prevAisle: {fileID: 1171264223}
 --- !u!4 &295875906
 Transform:
   m_ObjectHideFlags: 0
@@ -33524,6 +33628,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &311383990
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 311383991}
+  - component: {fileID: 311383992}
+  m_Layer: 0
+  m_Name: Waypoint (7)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &311383991
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311383990}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.73, y: 0, z: 6.79}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &311383992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311383990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &311713611
 Mesh:
   m_ObjectHideFlags: 0
@@ -41882,6 +42036,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1650913004}
+  nextAisle: {fileID: 1254244906}
+  prevAisle: {fileID: 0}
 --- !u!1 &386230860
 GameObject:
   m_ObjectHideFlags: 0
@@ -43192,6 +43348,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1789305032}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 2058047137}
 --- !u!4 &398223222
 Transform:
   m_ObjectHideFlags: 0
@@ -45104,6 +45262,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1254244906}
+  nextAisle: {fileID: 1500880016}
+  prevAisle: {fileID: 424672153}
 --- !u!4 &424672154
 Transform:
   m_ObjectHideFlags: 0
@@ -72082,6 +72242,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1620201519}
+  nextAisle: {fileID: 985828032}
+  prevAisle: {fileID: 1311486458}
 --- !u!43 &633102988
 Mesh:
   m_ObjectHideFlags: 0
@@ -72308,6 +72470,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1361520043}
+  nextAisle: {fileID: 1811719814}
+  prevAisle: {fileID: 1608610190}
 --- !u!1001 &635909066
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -79499,7 +79663,7 @@ MonoBehaviour:
       m_warpIterations: 0
       m_warpStrength: 1
       m_warpOffset: {x: 0, y: 0, z: 0, w: 0}
-    m_noiseSettings: {fileID: 1177432780}
+    m_noiseSettings: {fileID: 1060377642}
     m_noiseToolSettings:
       worldHeightRemap: {x: 0, y: 0}
       coordSpace: 0
@@ -81670,6 +81834,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1500880016}
+  nextAisle: {fileID: 1311486458}
+  prevAisle: {fileID: 1254244906}
 --- !u!43 &731580630
 Mesh:
   m_ObjectHideFlags: 0
@@ -100533,6 +100699,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &912970544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 912970545}
+  - component: {fileID: 912970546}
+  m_Layer: 0
+  m_Name: Waypoint (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &912970545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912970544}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.42, y: 0, z: 11.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &912970546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912970544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &914019437
 Mesh:
   m_ObjectHideFlags: 0
@@ -106658,6 +106874,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1053700116}
+  nextAisle: {fileID: 1159449579}
+  prevAisle: {fileID: 630321314}
 --- !u!43 &986017184
 Mesh:
   m_ObjectHideFlags: 0
@@ -114595,6 +114813,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 985828032}
+  nextAisle: {fileID: 1171264223}
+  prevAisle: {fileID: 1620201519}
 --- !u!4 &1053700117
 Transform:
   m_ObjectHideFlags: 0
@@ -114966,6 +115186,30 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &1060377642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gaia.NoiseSettings
+  transformSettings:
+    translation: {x: 500, y: 200, z: 350}
+    scale: {x: 3.90625, y: 1, z: 3.90625}
+    rotation: {x: 0, y: 0, z: 0}
+    flipScaleX: 0
+    flipScaleY: 0
+    flipScaleZ: 0
+  domainSettings:
+    noiseTypeName: Perlin
+    fractalTypeName: Fbm
+    noiseTypeParams: 
+    fractalTypeParams: '{"warpOffsets":{"x":0.0,"y":0.0,"z":0.0,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.30000001192092898,"frequency":1.0,"persistence":0.5,"lacunarity":1.5,"warpIterations":0.0,"warpStrength":1.0,"warpEnabled":false,"warpExpanded":true}'
 --- !u!43 &1060902694
 Mesh:
   m_ObjectHideFlags: 0
@@ -124433,6 +124677,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1142267264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1142267265}
+  - component: {fileID: 1142267266}
+  m_Layer: 0
+  m_Name: Waypoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1142267265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142267264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.91, y: 0, z: 11.67}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1142267266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142267264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &1145215146
 Mesh:
   m_ObjectHideFlags: 0
@@ -126515,6 +126809,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1171264223}
+  nextAisle: {fileID: 2034292153}
+  prevAisle: {fileID: 985828032}
 --- !u!1001 &1160946013
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127334,6 +127630,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1159449579}
+  nextAisle: {fileID: 295875905}
+  prevAisle: {fileID: 1053700116}
 --- !u!4 &1171264224
 Transform:
   m_ObjectHideFlags: 0
@@ -128209,30 +128507,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!114 &1177432780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cba17d399ab86974c8ef9551f6e8f8d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gaia.NoiseSettings
-  transformSettings:
-    translation: {x: 500, y: 200, z: 350}
-    scale: {x: 3.90625, y: 1, z: 3.90625}
-    rotation: {x: 0, y: 0, z: 0}
-    flipScaleX: 0
-    flipScaleY: 0
-    flipScaleZ: 0
-  domainSettings:
-    noiseTypeName: Perlin
-    fractalTypeName: Fbm
-    noiseTypeParams: 
-    fractalTypeParams: '{"warpOffsets":{"x":0.0,"y":0.0,"z":0.0,"w":0.0},"octavesMinMax":{"x":0.0,"y":16.0},"amplitudeMinMax":{"x":0.0,"y":1.0},"frequencyMinMax":{"x":0.0,"y":2.0},"lacunarityMinMax":{"x":0.0,"y":4.0},"persistenceMinMax":{"x":0.0,"y":1.0},"warpIterationsMinMax":{"x":0.0,"y":8.0},"warpStrengthMinMax":{"x":-2.0,"y":2.0},"octaves":8.0,"amplitude":0.30000001192092898,"frequency":1.0,"persistence":0.5,"lacunarity":1.5,"warpIterations":0.0,"warpStrength":1.0,"warpEnabled":false,"warpExpanded":true}'
 --- !u!43 &1178018100
 Mesh:
   m_ObjectHideFlags: 0
@@ -136875,6 +137149,45 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1920158762507531025, guid: 35348ac853f10584a9e52b978af197f9, type: 3}
   m_PrefabInstance: {fileID: 1230776823}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1231646989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1231646990}
+  m_Layer: 0
+  m_Name: Boxes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1231646990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1231646989}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -20.09, y: -2.6500015, z: 20.81}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 45258271}
+  - {fileID: 1142267265}
+  - {fileID: 912970545}
+  - {fileID: 1418850485}
+  - {fileID: 1450312303}
+  - {fileID: 1923089849}
+  - {fileID: 110919847}
+  - {fileID: 311383991}
+  m_Father: {fileID: 1990221074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1233681251
 Mesh:
   m_ObjectHideFlags: 0
@@ -137753,6 +138066,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 424672153}
+  nextAisle: {fileID: 731167477}
+  prevAisle: {fileID: 386046306}
 --- !u!43 &1254306870
 Mesh:
   m_ObjectHideFlags: 0
@@ -139697,6 +140012,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1270597947
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1270597948}
+  - component: {fileID: 1270597949}
+  m_Layer: 0
+  m_Name: Waypoint (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1270597948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270597947}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.22, y: 0, z: 4.03}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816725486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1270597949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270597947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.9433962, g: 0.40149313, b: 0.29814878, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!1001 &1272114074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -146604,6 +146969,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 19553927}
+  nextAisle: {fileID: 630321314}
+  prevAisle: {fileID: 731167477}
 --- !u!43 &1312488431
 Mesh:
   m_ObjectHideFlags: 0
@@ -151071,6 +151438,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 634679717}
+  nextAisle: {fileID: 2058047137}
+  prevAisle: {fileID: 2132802207}
 --- !u!4 &1361520044
 Transform:
   m_ObjectHideFlags: 0
@@ -156564,6 +156933,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1418850484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1418850485}
+  - component: {fileID: 1418850486}
+  m_Layer: 0
+  m_Name: Waypoint (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1418850485
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418850484}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.26, y: 0, z: 4.65}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1418850486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418850484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &1422613816
 Mesh:
   m_ObjectHideFlags: 0
@@ -159000,6 +159419,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1450312302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1450312303}
+  - component: {fileID: 1450312304}
+  m_Layer: 0
+  m_Name: Waypoint (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1450312303
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450312302}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.66, y: 0, z: -4.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1450312304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450312302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!1001 &1450384881
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -164502,6 +164971,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1492397284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1492397285}
+  - component: {fileID: 1492397286}
+  m_Layer: 0
+  m_Name: Waypoint (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1492397285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492397284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.81, y: 0, z: -14.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816725486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1492397286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492397284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.9433962, g: 0.40149313, b: 0.29814878, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &1493072509
 Mesh:
   m_ObjectHideFlags: 0
@@ -165855,6 +166374,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 731167477}
+  nextAisle: {fileID: 19553927}
+  prevAisle: {fileID: 424672153}
 --- !u!4 &1500880017
 Transform:
   m_ObjectHideFlags: 0
@@ -175797,6 +176318,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 2132802207}
+  nextAisle: {fileID: 634679717}
+  prevAisle: {fileID: 2034292153}
 --- !u!43 &1609813267
 Mesh:
   m_ObjectHideFlags: 0
@@ -177554,6 +178077,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 630321314}
+  nextAisle: {fileID: 1053700116}
+  prevAisle: {fileID: 19553927}
 --- !u!4 &1620201520
 Transform:
   m_ObjectHideFlags: 0
@@ -180356,6 +180881,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!4 &1650913005
 Transform:
   m_ObjectHideFlags: 0
@@ -184441,6 +184968,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1692900287
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1692900288}
+  - component: {fileID: 1692900289}
+  m_Layer: 0
+  m_Name: Waypoint (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1692900288
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692900287}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.93, y: 0, z: 12.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816725486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1692900289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692900287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.9433962, g: 0.40149313, b: 0.29814878, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &1693182914
 Mesh:
   m_ObjectHideFlags: 0
@@ -194599,6 +195176,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 398223221}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 1811719814}
 --- !u!1001 &1791180114
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -196396,6 +196975,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1920158762507531025, guid: 35348ac853f10584a9e52b978af197f9, type: 3}
   m_PrefabInstance: {fileID: 1805242999}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1810220322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1810220323}
+  - component: {fileID: 1810220324}
+  m_Layer: 0
+  m_Name: Waypoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1810220323
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810220322}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816725486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1810220324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810220322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.9433962, g: 0.40149313, b: 0.29814878, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!114 &1810984168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197158,6 +197787,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 2058047137}
+  nextAisle: {fileID: 1789305032}
+  prevAisle: {fileID: 634679717}
 --- !u!43 &1813409800
 Mesh:
   m_ObjectHideFlags: 0
@@ -198226,6 +198857,43 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1816725485
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1816725486}
+  m_Layer: 0
+  m_Name: Deli
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1816725486
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816725485}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10, y: -2.6500015, z: -18.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1810220323}
+  - {fileID: 1904243722}
+  - {fileID: 1692900288}
+  - {fileID: 1492397285}
+  - {fileID: 1924991052}
+  - {fileID: 1270597948}
+  m_Father: {fileID: 1990221074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1818842873
 GameObject:
   m_ObjectHideFlags: 0
@@ -204472,6 +205140,7 @@ MonoBehaviour:
   scanHeadRotationSpeed_deg_s: 10
   scanFullRotationTime_s: 3
   scanWaitTimeAfterHeadTurn: 0.3
+  waypointSystem: {fileID: 1990221073}
 --- !u!43 &1886265951
 Mesh:
   m_ObjectHideFlags: 0
@@ -207530,6 +208199,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1904243721
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1904243722}
+  - component: {fileID: 1904243723}
+  m_Layer: 0
+  m_Name: Waypoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1904243722
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904243721}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.77, y: 0, z: -12.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816725486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1904243723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904243721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.9433962, g: 0.40149313, b: 0.29814878, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &1911307511
 Mesh:
   m_ObjectHideFlags: 0
@@ -208674,6 +209393,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1923089848
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1923089849}
+  - component: {fileID: 1923089850}
+  m_Layer: 0
+  m_Name: Waypoint (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1923089849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923089848}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.28, y: 0, z: -5.88}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1231646990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1923089850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923089848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.45281696, g: 0, b: 1, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!1001 &1924141877
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -209954,6 +210723,56 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1924991051
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1924991052}
+  - component: {fileID: 1924991053}
+  m_Layer: 0
+  m_Name: Waypoint (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1924991052
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1924991051}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.17, y: 0, z: -21.95}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816725486}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1924991053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1924991051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8816511e94fa18340b077f525204f793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
+  type: 0
+  gizmoColor: {r: 0.9433962, g: 0.40149313, b: 0.29814878, a: 0.62352943}
+  gizmoRadius: 1
+  connectingAisleWaypoint: {fileID: 386046306}
+  nextAisle: {fileID: 0}
+  prevAisle: {fileID: 0}
 --- !u!43 &1927715773
 Mesh:
   m_ObjectHideFlags: 0
@@ -216946,6 +217765,57 @@ MonoBehaviour:
     m_selectedWorldBiomeMaskGUID: 
     m_growAndShrinkValue: 0
     m_globalSpawnerMaskStackRT: {fileID: 0}
+--- !u!1 &1990221072
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1990221074}
+  - component: {fileID: 1990221073}
+  m_Layer: 0
+  m_Name: Waypoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1990221073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990221072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d8d9c795947b14eb0556e906537517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaypointSystem
+  aisleWaypointParent: {fileID: 2052944744}
+  boxWaypointParent: {fileID: 1231646989}
+  deliWaypointParent: {fileID: 1816725485}
+  chanceToStayInGroup: 0.7
+--- !u!4 &1990221074
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990221072}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -93.39338, y: 59.15, z: -231.6267}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2052944745}
+  - {fileID: 1231646990}
+  - {fileID: 1816725486}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1990971896
 Mesh:
   m_ObjectHideFlags: 0
@@ -222145,6 +223015,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 295875905}
+  nextAisle: {fileID: 1608610190}
+  prevAisle: {fileID: 1159449579}
 --- !u!43 &2034476919
 Mesh:
   m_ObjectHideFlags: 0
@@ -223979,7 +224851,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2052944745}
   m_Layer: 0
-  m_Name: Waypoints
+  m_Name: Aisles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -223993,8 +224865,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2052944744}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -93.39338, y: 59.15, z: -231.6267}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -224022,7 +224894,7 @@ Transform:
   - {fileID: 634679716}
   - {fileID: 1811719813}
   - {fileID: 1789305031}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1990221074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &2053427133
 Mesh:
@@ -224843,6 +225715,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1811719814}
+  nextAisle: {fileID: 398223221}
+  prevAisle: {fileID: 1361520043}
 --- !u!4 &2058047138
 Transform:
   m_ObjectHideFlags: 0
@@ -233532,6 +234406,8 @@ MonoBehaviour:
   gizmoColor: {r: 0, g: 0, b: 1, a: 0.62352943}
   gizmoRadius: 1
   connectingAisleWaypoint: {fileID: 1608610190}
+  nextAisle: {fileID: 1361520043}
+  prevAisle: {fileID: 295875905}
 --- !u!4 &2132802208
 Transform:
   m_ObjectHideFlags: 0
@@ -237912,4 +238788,4 @@ SceneRoots:
   - {fileID: 1772537330}
   - {fileID: 1263172828}
   - {fileID: 1890679385}
-  - {fileID: 2052944745}
+  - {fileID: 1990221074}

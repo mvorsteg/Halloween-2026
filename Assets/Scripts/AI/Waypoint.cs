@@ -13,6 +13,7 @@ public class Waypoint : MonoBehaviour
     public float gizmoRadius = 1f;
 
     public Waypoint connectingAisleWaypoint;
+    public Waypoint nextAisle, prevAisle;
 
     private void OnDrawGizmos()
     {
