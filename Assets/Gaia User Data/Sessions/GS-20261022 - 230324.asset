@@ -63,15 +63,15 @@ MonoBehaviour:
     m_terrainsFoldedOut: 0
     m_serializedExternalAction: 
   m_terrainMinMaxCache:
-  - guid: Worldmap
-    isWorldmap: 1
-    recalculate: 0
-    min: 29.767807
-    max: 62.573082
   - guid: 206d39a5a20032944bf77e6c463a7028
     isWorldmap: 0
     recalculate: 0
     min: 20.844069
     max: 111.28295
+  - guid: Worldmap
+    isWorldmap: 1
+    recalculate: 0
+    min: 0
+    max: 0
   m_bakedMaskCacheEntries: []
   m_worldBiomeMaskSettings: {fileID: 0}

@@ -66,6 +66,7 @@ public class ObjectiveManager : MonoBehaviour
                     if (obj.currentProgress >= scan.itemsToScan.Count)
                     {
                         CompleteObjective(obj);
+                        GrocerySpawner.NotifyAllItemsScanned();
                         break;
                     }
                 }
