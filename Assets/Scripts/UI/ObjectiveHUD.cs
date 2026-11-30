@@ -35,6 +35,12 @@ public class ObjectiveHUD : MonoBehaviour
         StartCoroutine(ObjectiveFadeInOut());
     }
 
+    public void UpdateObjectiveProgress(string text)
+    {
+        objectiveText.text = text;
+        StartCoroutine(ObjectiveFadeInOut());
+    }
+
     private IEnumerator ObjectiveFadeInOut()
     {
         objectiveTextGroup.alpha = 0f;

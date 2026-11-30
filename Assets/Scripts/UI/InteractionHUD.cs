@@ -31,14 +31,17 @@ public class InteractionHUD : MonoBehaviour
 
     public static void LoadInteraction(Interaction interaction)
     {
-        if (interaction != null)
+        if (instance.loadedInteraction != interaction)
         {
-            instance.loadedInteraction = interaction;
-            instance.interactionText.text = "[E] " + interaction.str;
-        }
-        else
-        {
-            Reset();
+            if (interaction != null)
+            {
+                instance.loadedInteraction = interaction;
+                instance.interactionText.text = "[E] " + interaction.str;
+            }
+            else
+            {
+                Reset();
+            }
         }
     }
 

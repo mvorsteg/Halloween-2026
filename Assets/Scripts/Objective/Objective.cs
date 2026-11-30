@@ -4,5 +4,6 @@ using UnityEngine;
 public class Objective : ScriptableObject
 {
     public string id;
-    public string description;    
+    public string description;
+    public Objective nextObjective;
 }
