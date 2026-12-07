@@ -11,6 +11,10 @@ public class Player : MonoBehaviour
     public Transform heldItemParent;
     public float pickupDistance = 2f;
 
+    private AudioSource audioSource;
+    public AudioClip deathSound;
+    private bool dead = false;
+
     private GrabbableItem heldItem;
     private GrabbableItem itemLookingAt = null;
 
@@ -30,6 +34,8 @@ public class Player : MonoBehaviour
         {
             Destroy(this.gameObject);
         }
+
+        audioSource = GetComponent<AudioSource>();
     }
  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -76,5 +82,22 @@ public class Player : MonoBehaviour
         // }
         // else if (InteractionHUD)
         
+    }
+
+    public void Die()
+    {
+        dead = true;
+        audioSource.PlayOneShot(deathSound);
+        DeathMenu.ShowScreen();
+        // quick disable input
+        FindAnyObjectByType<PlayerInput>().enabled = false;
+    }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.collider.tag == "Vampire" && !dead)
+        {
+            Die();
+        }
     }
 }

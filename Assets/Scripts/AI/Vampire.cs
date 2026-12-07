@@ -85,6 +85,7 @@ public class Vampire : MonoBehaviour
 
     private void Start()
     {
+        waypointSystem = FindAnyObjectByType<WaypointSystem>();
         StateTransition(AIState.Idle);
     }
 
@@ -174,6 +175,7 @@ public class Vampire : MonoBehaviour
                 }
                 break;
         }
+        anim.SetFloat("speed", agent.velocity.magnitude);
     }
 
     private AIState GetNextIdleState()

@@ -6,15 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/GroceryStore.unity
-    guid: 03b25ac889d5a5d41a47f4954395777f
+    path: Assets/Scenes/MainMenu.unity
+    guid: 2b3c65e6049c74c41823ab7fe2b41cab
   - enabled: 1
     path: Assets/Scenes/Apartment.unity
     guid: 3a1660ebf753b91469636e1e268fd3be
   - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
-    guid: 2b3c65e6049c74c41823ab7fe2b41cab
-  - enabled: 1
+    path: Assets/Scenes/GroceryStore.unity
+    guid: 03b25ac889d5a5d41a47f4954395777f
+  - enabled: 0
     path: Assets/Scenes/MovementTest.unity
     guid: e598ec67eefa95e438ba34e4b960a8a5
   m_configObjects:

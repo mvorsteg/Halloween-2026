@@ -15,5 +15,9 @@ MonoBehaviour:
   id: a1
   description: Enter the store
   nextObjective: {fileID: 11400000, guid: 749916adf85a26548ba69f459597661f, type: 2}
+  actionOnLoad: 0
+  argOnLoad: 0
+  actionOnComplete: 0
+  argOnComplete: 0
   waypointId: 1
   distance: 0

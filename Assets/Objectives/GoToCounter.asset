@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaypointObjective
   id: w2
   description: Go to checkout counter
-  nextObjective: {fileID: 11400000, guid: 209b27b5eeea6fc4390f5331d771f544, type: 2}
+  nextObjective: {fileID: 11400000, guid: 0095860ce9afe7a4ca6000cd5e85699c, type: 2}
+  actionOnLoad: 0
+  argOnLoad: 0
+  actionOnComplete: 0
+  argOnComplete: 0
   waypointId: 2
   distance: 0

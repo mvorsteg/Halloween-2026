@@ -4,8 +4,18 @@ public class LightControls : MonoBehaviour
 {
     private CeilingLight[] lights;
     public bool startingState = false;
+    private static LightControls instance;
     private void Awake()
     {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(this.gameObject);
+        }
+
         lights = GetComponentsInChildren<CeilingLight>();
     }
 
@@ -17,7 +27,6 @@ public class LightControls : MonoBehaviour
     {
         SetLights(startingState);
     }
-
     public void SetLights(bool active)
     {
         foreach (CeilingLight light in lights)
@@ -25,4 +34,14 @@ public class LightControls : MonoBehaviour
             light.SetActive(active);
         }
     }
+
+    public static void TurnOnLights()
+    {
+        instance.SetLights(true);
+    }
+    public static void TurnOffLights()
+    {
+        instance.SetLights(false);
+    }
+
 }

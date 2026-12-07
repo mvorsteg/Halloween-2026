@@ -38,14 +38,55 @@ public class ObjectiveManager : MonoBehaviour
         {
             instance.journal.AddObjective(objective.description);
         }
+        PerformObjectiveFunction(objective.actionOnLoad, objective.argOnLoad);
     }
 
     public static void CompleteObjective(ObjectiveProgress objective)
     {
         objective.isCompleted = true;
+        PerformObjectiveFunction(objective.objective.actionOnComplete, objective.objective.argOnComplete);
         if (objective.objective.nextObjective != null)
         {
             AddNewObjective(objective.objective.nextObjective);
+        }
+    }
+
+    private static void PerformObjectiveFunction(Objective.ScriptedActionType action, int arg)
+    {
+        
+        switch (action)
+        {
+            case Objective.ScriptedActionType.SpawnCustomer:
+                {
+                    CustomerSpawner.SpawnCustomer(arg);
+                }
+                break;
+            case Objective.ScriptedActionType.SpawnVampire:
+                {
+                    CustomerSpawner.SpawnVampire();
+                }
+                break;
+            case Objective.ScriptedActionType.TurnOffLights:
+                {
+                    LightControls.TurnOffLights();
+                }
+                break;
+            case Objective.ScriptedActionType.LockDoor:
+                {
+                    FindAnyObjectByType<SlidingDoor>().locked = true;
+                }
+                break;
+            case Objective.ScriptedActionType.UnlockDoor:
+                {
+                    
+                    FindAnyObjectByType<SlidingDoor>().locked = false;
+                }
+                break;
+            case Objective.ScriptedActionType.FinishCheckoutSequence:
+                {
+                    ActionCompleted(4);
+                }
+                break;
         }
     }
 
@@ -62,7 +103,7 @@ public class ObjectiveManager : MonoBehaviour
                 if (scan.itemsToScan.Contains(itemId))
                 {
                     obj.currentProgress++;
-                    instance.objectiveHUD.UpdateObjectiveProgress(obj.objective.description + "(" + obj.currentProgress + "/" + obj.maxAmount);
+                    //instance.objectiveHUD.UpdateObjectiveProgress(obj.objective.description + "(" + obj.currentProgress + "/" + obj.maxAmount);
                     if (obj.currentProgress >= scan.itemsToScan.Count)
                     {
                         CompleteObjective(obj);

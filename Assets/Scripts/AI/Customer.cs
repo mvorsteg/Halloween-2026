@@ -54,6 +54,7 @@ public class Customer : MonoBehaviour
                 Destroy(this.gameObject);
             }
         }
+        anim.SetFloat("speed", agent.velocity.magnitude);
     }
 
     public void NotifyGroceriesScanned()
@@ -80,7 +81,6 @@ public class Customer : MonoBehaviour
             case NpcAiState.Exit:
                 {
                     agent.SetDestination(exitWaypoint.position);
-                    Debug.Break();
                 }
                 break;
         }

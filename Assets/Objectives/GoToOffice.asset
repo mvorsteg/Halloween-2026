@@ -15,5 +15,9 @@ MonoBehaviour:
   id: w3
   description: Go to the office
   nextObjective: {fileID: 11400000, guid: 40eb0b8fa45bac84a98669198cf41032, type: 2}
+  actionOnLoad: 0
+  argOnLoad: 0
+  actionOnComplete: 0
+  argOnComplete: 0
   waypointId: 3
   distance: 0

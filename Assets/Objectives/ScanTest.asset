@@ -14,4 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScanObjective
   id: 
   description: Scan Groceries
+  nextObjective: {fileID: 0}
+  actionOnLoad: 0
+  argOnLoad: 0
+  actionOnComplete: 0
+  argOnComplete: 0
   itemsToScan: 010000000200000003000000

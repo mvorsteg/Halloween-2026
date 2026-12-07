@@ -14,5 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingleActionObjective
   id: sa1
   description: Turn on lights
-  nextObjective: {fileID: 0}
-  actionId: 0
+  nextObjective: {fileID: 11400000, guid: 2a4e38b73d1b7d94d944c41cb7d2d588, type: 2}
+  actionOnLoad: 0
+  argOnLoad: 0
+  actionOnComplete: 0
+  argOnComplete: 0
+  actionId: 3

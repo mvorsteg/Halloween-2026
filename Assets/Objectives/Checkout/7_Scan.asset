@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2f3cda87fad7884781c2e1b6a252311, type: 3}
+  m_Name: 7_Scan
+  m_EditorClassIdentifier: Assembly-CSharp::ScanObjective
+  id: sc1
+  description: Scan the creature's groceries
+  nextObjective: {fileID: 0}
+  actionOnLoad: 0
+  argOnLoad: 0
+  actionOnComplete: 6
+  argOnComplete: 0
+  itemsToScan: 01000000

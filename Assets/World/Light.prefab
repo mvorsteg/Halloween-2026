@@ -46,6 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d269e17d48bbae47a7ad135dcdc5f42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CeilingLight
+  flickering: 0
+  minTimeBetweenFlickers: 2
+  maxTimeBetweenFlickers: 10
+  flickerDuration: 0.05
 --- !u!1 &2778150406843068790
 GameObject:
   m_ObjectHideFlags: 0
