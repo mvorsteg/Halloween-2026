@@ -15,7 +15,7 @@ MonoBehaviour:
   id: sc1
   description: Scan Matt's groceries
   nextObjective: {fileID: 0}
-  actionOnLoad: 0
+  actionOnLoad: 4
   argOnLoad: 0
   actionOnComplete: 1
   argOnComplete: 1

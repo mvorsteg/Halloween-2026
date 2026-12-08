@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: LeaveStore
   m_EditorClassIdentifier: Assembly-CSharp::WaypointObjective
   id: 
-  description: 
+  description: Get the heck out of there!
   nextObjective: {fileID: 11400000, guid: f1842abdfdef7c343936b889019e8831, type: 2}
   actionOnLoad: 5
   argOnLoad: 0
   actionOnComplete: 0
   argOnComplete: 0
-  waypointId: 0
+  waypointId: 66
   distance: 0

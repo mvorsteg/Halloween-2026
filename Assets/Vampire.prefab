@@ -157,6 +157,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c79a9a950c597cf4cbaf4abeab8fe234, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9220923580198431796}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c79a9a950c597cf4cbaf4abeab8fe234, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 892579501115425800}
   m_SourcePrefab: {fileID: 100100000, guid: c79a9a950c597cf4cbaf4abeab8fe234, type: 3}
 --- !u!4 &1874065642181992498 stripped
 Transform:
@@ -178,7 +181,7 @@ Animator:
   m_GameObject: {fileID: 5126581396083632139}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: c79a9a950c597cf4cbaf4abeab8fe234, type: 3}
-  m_Controller: {fileID: 9100000, guid: a42e3275820bcf940acdd7fb73d841e0, type: 2}
+  m_Controller: {fileID: 9100000, guid: c3b9298761d7cca44a4876858f1bf2b2, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -211,6 +214,14 @@ MonoBehaviour:
   facingPlayerToleranceDeg: 15
   minTimeInState: 10
   maxTimeInState: 30
+  footsteps:
+  - {fileID: 8300000, guid: 2d69587160a5ff44f9629c833a4e2ef1, type: 3}
+  - {fileID: 8300000, guid: a24f468976bdb804e89671098ef3c5df, type: 3}
+  - {fileID: 8300000, guid: 01a68162824c5b34cb82f489ec519777, type: 3}
+  pingSound: {fileID: 8300000, guid: fdd01791e1a515b41aadd5252308afdd, type: 3}
+  ambientSounds:
+  - {fileID: 8300000, guid: 9503d9c1283f2924aa77e9a65229e2d0, type: 3}
+  - {fileID: 8300000, guid: 3142188a7f4d7b546a4ba95ab7734e3f, type: 3}
   timeToFullyDetectPlayer: 1
   currAiState: 0
   debugCommandedAiStatus: 0
@@ -220,6 +231,8 @@ MonoBehaviour:
   maxSearchTime: 20
   minScanTime: 10
   maxScanTime: 10
+  minTimeToSound: 4
+  maxTimeToSound: 12
   head: {fileID: 1874065642181992498}
   maxHeadRotation_deg: 60
   scanHeadRotationSpeed_deg_s: 10
@@ -271,3 +284,100 @@ CapsuleCollider:
   m_Height: 2.0311394
   m_Direction: 1
   m_Center: {x: 0, y: 1.006113, z: 0}
+--- !u!82 &892579501115425800
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126581396083632139}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 7543986849135799918, guid: 4bcba0df8d499314ea8beefa253a3a4f, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

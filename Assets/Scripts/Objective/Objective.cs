@@ -13,7 +13,8 @@ public class Objective : ScriptableObject
         TurnOffLights,
         LockDoor,
         UnlockDoor,
-        FinishCheckoutSequence
+        FinishCheckoutSequence,
+        UnlockCar,
     }
     public string id;
     public string description;

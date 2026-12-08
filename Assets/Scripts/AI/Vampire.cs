@@ -19,7 +19,7 @@ public class Vampire : MonoBehaviour
         Idle,       // not doing anything
         Search,     // wandering / looking for player
         Scan,       // standing still, looking around
-        Scare,      // just popping up and then running away
+        Ping,      // just popping up and then running away
         Chase,      // actively trying to catch player
     }
 
@@ -49,6 +49,10 @@ public class Vampire : MonoBehaviour
 
     private Animator anim;
     private NavMeshAgent agent;
+    private AudioSource audioSource;
+    public AudioClip[] footsteps;
+    public AudioClip pingSound;
+    public AudioClip[] ambientSounds;
     private AISensor aiSensor;
     public float timeToFullyDetectPlayer = 1f;
     private float currTimeDetectedPlayer = 0f;
@@ -60,6 +64,8 @@ public class Vampire : MonoBehaviour
     public float minIdleTime, maxIdleTime;
     public float minSearchTime, maxSearchTime;
     public float minScanTime, maxScanTime;
+    public float minTimeToSound, maxTimeToSound;
+    private float soundCooldown = 0;
 
     // scan behavior
     public Transform head;
@@ -81,11 +87,13 @@ public class Vampire : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         agent = GetComponent<NavMeshAgent>();
         aiSensor = GetComponentInChildren<AISensor>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Start()
     {
         waypointSystem = FindAnyObjectByType<WaypointSystem>();
+        soundCooldown = Random.Range(minTimeToSound, maxTimeToSound);
         StateTransition(AIState.Idle);
     }
 
@@ -95,6 +103,13 @@ public class Vampire : MonoBehaviour
         if (debugCommandedAiStatus != currAiState)
         {
             StateTransition(debugCommandedAiStatus);
+        }
+
+        soundCooldown -= Time.deltaTime;
+        if (soundCooldown < 0)
+        {
+            soundCooldown = Random.Range(minTimeToSound, maxTimeToSound);
+            PlayAmbientSound();
         }
 
         detectedPlayerThisFrame = false;
@@ -153,9 +168,12 @@ public class Vampire : MonoBehaviour
                     }
                 }
                 break;
-            case AIState.Scare:
+            case AIState.Ping:
                 {
-                    
+                    if (reachedDest)
+                    {
+                        StateTransition(GetNextIdleState());
+                    }
                 }
                 break;
             case AIState.Chase:
@@ -187,23 +205,26 @@ public class Vampire : MonoBehaviour
                 {
                     possibleStates.Add(AIState.Search);
                     possibleStates.Add(AIState.Scan);
+                    possibleStates.Add(AIState.Ping);
                 }
                 break;
             case AIState.Search:
                 {;
                     possibleStates.Add(AIState.Idle);
                     possibleStates.Add(AIState.Scan);
+                    possibleStates.Add(AIState.Ping);
                 }
                 break;
             case AIState.Scan:
                 {
                     possibleStates.Add(AIState.Idle);
+                    possibleStates.Add(AIState.Ping);
                     possibleStates.Add(AIState.Search);
                 }
                 break;
-            case AIState.Scare:
+            case AIState.Ping:
                 {
-                    possibleStates.Add(AIState.Scare);
+                    possibleStates.Add(AIState.Scan);
                 }
                 break;
             case AIState.Chase:
@@ -246,9 +267,10 @@ public class Vampire : MonoBehaviour
                     scanCoroutine = StartCoroutine(ScanHeadTurnCoroutine());
                 }
                 break;
-            case AIState.Scare:
+            case AIState.Ping:
                 {
-                    
+                    Player p = FindAnyObjectByType<Player>();
+                    agent.SetDestination(p.transform.position);
                 }
                 break;
             case AIState.Chase:
@@ -277,7 +299,7 @@ public class Vampire : MonoBehaviour
                     lookAtWeight = Mathf.Lerp(lookAtWeight, 1f, Time.deltaTime * headTurnAnimSpeed);
                 }
                 break;
-            case AIState.Scare:
+            case AIState.Ping:
             case AIState.Chase:
                 {
                     anim.SetLookAtPosition(trackedPlayerPos);
@@ -339,11 +361,27 @@ public class Vampire : MonoBehaviour
                     Gizmos.DrawSphere(scanLookPosition, 0.5f);
                 }
                 break;
-            case AIState.Scare:
+            case AIState.Ping:
             case AIState.Chase:
                 {
                 }
                 break;
         }
     }
+
+    public void VampireStep()
+    {
+        AudioClip clip = footsteps[Random.Range(0, footsteps.Length)];
+        audioSource.PlayOneShot(clip);
+    }
+    public void PlayAmbientSound()
+    {
+        AudioClip clip = ambientSounds[Random.Range(0, ambientSounds.Length)];
+        audioSource.PlayOneShot(clip);
+    }
+    public void PlayPingSound()
+    {
+        audioSource.PlayOneShot(pingSound);
+    }
+
 }

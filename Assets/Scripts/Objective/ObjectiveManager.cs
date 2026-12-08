@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -37,6 +38,11 @@ public class ObjectiveManager : MonoBehaviour
         if (instance.journal != null)
         {
             instance.journal.AddObjective(objective.description);
+        }
+
+        if (objective is TimeBasedObjective tbo)
+        {
+            instance.StartCoroutine(instance.Wait(tbo.timeToWait, tbo.timeId));
         }
         PerformObjectiveFunction(objective.actionOnLoad, objective.argOnLoad);
     }
@@ -85,6 +91,11 @@ public class ObjectiveManager : MonoBehaviour
             case Objective.ScriptedActionType.FinishCheckoutSequence:
                 {
                     ActionCompleted(4);
+                }
+                break;
+            case Objective.ScriptedActionType.UnlockCar:
+                {
+                    FindAnyObjectByType<Car>().EnableInteraction();
                 }
                 break;
         }
@@ -193,5 +204,11 @@ public class ObjectiveManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    private IEnumerator Wait(float amount, int timeId)
+    {
+        yield return new WaitForSeconds(amount);
+        TimeGoalElapsed(timeId);
     }
 }

@@ -91,8 +91,8 @@ public class PlayerFootsteps : MonoBehaviour
             {
                 // if (hit.transform.CompareTag("Stone"))
                 //     return MaterialType.Stone;
-                // if (hit.transform.CompareTag("Wood"))
-                //     return MaterialType.Wood;
+                if (hit.transform.CompareTag("Wood"))
+                    return MaterialType.Wood;
                 // if (hit.transform.CompareTag("Metal"))
                 //     return MaterialType.Metal;
                 // if (hit.transform.CompareTag("Cloth"))

@@ -214,5 +214,12 @@ public class Car : MonoBehaviour
         PlayerMovement pm = FindAnyObjectByType<PlayerMovement>();
         pm.OnEnterVehicle(playerMountPos);
         isDriving = true;
+        audioSource.Play();
+    }
+
+public GameObject interactionObj;
+    public void EnableInteraction()
+    {
+        interactionObj.SetActive(true);
     }
 }
